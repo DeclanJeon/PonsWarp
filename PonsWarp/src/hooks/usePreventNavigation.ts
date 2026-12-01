@@ -77,7 +77,6 @@ export function leaveTransferSessionIfConfirmed(
   return true;
 }
 
-
 /**
  * Prevent accidental navigation/reload while a transfer session is live.
  * Covers beforeunload, browser back, desktop reload shortcuts, and
@@ -85,7 +84,9 @@ export function leaveTransferSessionIfConfirmed(
  * leaveTransferSessionIfConfirmed().
  */
 export const usePreventNavigation = () => {
-  const shouldPrevent = useTransferStore(state => isTransferSessionActive(state.mode, state.status));
+  const shouldPrevent = useTransferStore(state =>
+    isTransferSessionActive(state.mode, state.status)
+  );
   const isRestoringHistoryRef = useRef(false);
 
   useEffect(() => {
@@ -110,11 +111,7 @@ export const usePreventNavigation = () => {
     const originalState = window.history.state;
     // Seed a history entry so the first Back stays inside the transfer UI.
     try {
-      window.history.pushState(
-        { ponswarpTransferGuard: true },
-        '',
-        sessionUrl
-      );
+      window.history.pushState({ ponswarpTransferGuard: true }, '', sessionUrl);
     } catch {
       // ignore
     }
@@ -175,7 +172,10 @@ export const usePreventNavigation = () => {
           window.history.replaceState(originalState, '', restoreUrl);
           isRestoringHistoryRef.current = false;
         };
-        window.addEventListener('popstate', restoreHistory, { capture: true, once: true });
+        window.addEventListener('popstate', restoreHistory, {
+          capture: true,
+          once: true,
+        });
         window.history.back();
       }
     };

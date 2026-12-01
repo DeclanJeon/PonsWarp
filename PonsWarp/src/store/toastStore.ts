@@ -18,12 +18,15 @@ interface ToastState {
 export const useToastStore = create<ToastState>(set => ({
   toasts: [],
 
-  addToast: (type, message, duration = type === 'error' ? 0 : Math.max(8000, message.length * 65)) => {
+  addToast: (
+    type,
+    message,
+    duration = type === 'error' ? 0 : Math.max(8000, message.length * 65)
+  ) => {
     const id = Math.random().toString(36).substring(2, 9);
     set(state => ({
       toasts: [...state.toasts, { id, type, message, duration }],
     }));
-
   },
 
   removeToast: id =>

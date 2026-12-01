@@ -582,7 +582,6 @@ const SenderView: React.FC<SenderViewProps> = () => {
     }
   };
 
-
   // 공통 Glass Panel 스타일 (통일성 유지)
   const glassPanelClass =
     'bg-black/40 backdrop-blur-2xl border border-cyan-500/20 rounded-[2rem] shadow-[0_0_40px_rgba(0,0,0,0.3)]';
@@ -701,7 +700,9 @@ const SenderView: React.FC<SenderViewProps> = () => {
             exit={{ opacity: 0, y: -20 }}
             className={`w-full max-w-sm p-3 sm:p-5 md:p-8 flex flex-col items-center ${glassPanelClass}`}
           >
-            <h2 ref={focusStageHeading} tabIndex={-1} className="sr-only">Ready to send — share this link</h2>
+            <h2 ref={focusStageHeading} tabIndex={-1} className="sr-only">
+              Ready to send — share this link
+            </h2>
             {/* Status Badge */}
             <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-cyan-500/10 border border-cyan-500/30 mb-3 md:mb-8">
               <span className="relative flex h-2.5 w-2.5">
@@ -714,9 +715,7 @@ const SenderView: React.FC<SenderViewProps> = () => {
             </div>
 
             {/* QR Code */}
-            <div
-              className="bg-white p-3 md:p-4 rounded-2xl mb-3 shadow-[0_0_40px_rgba(6,182,212,0.25)]"
-            >
+            <div className="bg-white p-3 md:p-4 rounded-2xl mb-3 shadow-[0_0_40px_rgba(6,182,212,0.25)]">
               <QRCodeSVG
                 value={shareLink}
                 size={180}
@@ -768,7 +767,10 @@ const SenderView: React.FC<SenderViewProps> = () => {
                 )}
               </div>
               <div className="flex-1 min-w-0">
-                <p title={manifest?.rootName} className="break-words font-bold text-white text-sm">
+                <p
+                  title={manifest?.rootName}
+                  className="break-words font-bold text-white text-sm"
+                >
                   {manifest?.rootName}
                 </p>
                 <p className="text-xs text-gray-400 font-mono mt-0.5">
@@ -830,7 +832,14 @@ const SenderView: React.FC<SenderViewProps> = () => {
             </div>
 
             {/* Progress Bar (Visual) */}
-            <div role="progressbar" aria-label="Sending files" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.min(100, Math.max(0, progressData.progress))} className="relative h-6 bg-gray-900/50 rounded-full overflow-hidden border border-gray-700 shadow-inner">
+            <div
+              role="progressbar"
+              aria-label="Sending files"
+              aria-valuemin={0}
+              aria-valuemax={100}
+              aria-valuenow={Math.min(100, Math.max(0, progressData.progress))}
+              className="relative h-6 bg-gray-900/50 rounded-full overflow-hidden border border-gray-700 shadow-inner"
+            >
               <motion.div
                 className="absolute top-0 left-0 h-full bg-gradient-to-r from-cyan-500 via-blue-500 to-purple-600"
                 initial={{ width: 0 }}
@@ -908,7 +917,11 @@ const SenderView: React.FC<SenderViewProps> = () => {
               </div>
             </div>
 
-            <h2 ref={focusStageHeading} tabIndex={-1} className="text-2xl font-bold text-white mb-2">
+            <h2
+              ref={focusStageHeading}
+              tabIndex={-1}
+              className="text-2xl font-bold text-white mb-2"
+            >
               Sending Completed...
             </h2>
             <h3 className="text-xl text-yellow-400 font-bold mb-6 animate-pulse">
@@ -941,7 +954,11 @@ const SenderView: React.FC<SenderViewProps> = () => {
               <CheckCircle className="w-full h-full text-green-500" />
             </div>
 
-            <h2 ref={focusStageHeading} tabIndex={-1} className="text-2xl font-bold text-white mb-2">
+            <h2
+              ref={focusStageHeading}
+              tabIndex={-1}
+              className="text-2xl font-bold text-white mb-2"
+            >
               Transfer Complete
             </h2>
             <p className="text-gray-400 mb-4">
@@ -978,7 +995,11 @@ const SenderView: React.FC<SenderViewProps> = () => {
             <div className="w-24 h-24 mx-auto mb-6 bg-red-500/20 rounded-full flex items-center justify-center shadow-[0_0_40px_rgba(239,68,68,0.4)]">
               <AlertTriangle className="w-12 h-12 text-red-400" />
             </div>
-            <h2 ref={focusStageHeading} tabIndex={-1} className="text-4xl font-bold text-white mb-4 brand-font tracking-wide">
+            <h2
+              ref={focusStageHeading}
+              tabIndex={-1}
+              className="text-4xl font-bold text-white mb-4 brand-font tracking-wide"
+            >
               TRANSFER FAILED
             </h2>
             <p className="text-gray-400 text-lg mb-10 max-w-md mx-auto">
@@ -1006,7 +1027,11 @@ const SenderView: React.FC<SenderViewProps> = () => {
             <div className="w-24 h-24 mx-auto mb-6 bg-green-500/20 rounded-full flex items-center justify-center shadow-[0_0_40px_rgba(34,197,94,0.4)]">
               <CheckCircle className="w-12 h-12 text-green-400" />
             </div>
-            <h2 ref={focusStageHeading} tabIndex={-1} className="text-4xl font-bold text-white mb-4 brand-font tracking-wide">
+            <h2
+              ref={focusStageHeading}
+              tabIndex={-1}
+              className="text-4xl font-bold text-white mb-4 brand-font tracking-wide"
+            >
               SUCCESS
             </h2>
             <p className="text-gray-400 text-lg mb-10 max-w-md mx-auto">
