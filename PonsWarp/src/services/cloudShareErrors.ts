@@ -15,7 +15,10 @@ export interface CloudShareErrorInfo {
 export class CloudShareApiError extends Error {
   readonly code: CloudShareErrorCode;
 
-  constructor(readonly status: number, readonly detail: string) {
+  constructor(
+    readonly status: number,
+    readonly detail: string
+  ) {
     const info = classifyCloudShareError(new Error(`HTTP ${status}`));
     super(info.message);
     this.name = 'CloudShareApiError';
@@ -56,4 +59,3 @@ export function classifyCloudShareError(error: unknown): CloudShareErrorInfo {
   }
   return { code: 'unknown', message: 'Unexpected error. Please try again.' };
 }
-

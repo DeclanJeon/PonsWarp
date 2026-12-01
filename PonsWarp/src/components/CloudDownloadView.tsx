@@ -51,7 +51,10 @@ const CloudDownloadView: React.FC<CloudDownloadViewProps> = ({ shareId }) => {
   const [downloadSessionToken, setDownloadSessionToken] = useState<
     string | null
   >(null);
-  const tokenRef = useRef<{ shareId: string; token: string | null }>({ shareId, token: null });
+  const tokenRef = useRef<{ shareId: string; token: string | null }>({
+    shareId,
+    token: null,
+  });
   const [downloadAllStatus, setDownloadAllStatus] =
     useState<DownloadAllStatus>('IDLE');
   const [downloadAllError, setDownloadAllError] = useState<string | null>(null);
@@ -61,16 +64,22 @@ const CloudDownloadView: React.FC<CloudDownloadViewProps> = ({ shareId }) => {
     number | null
   >(null);
 
-  const rememberDownloadToken = useCallback((token: string | null) => {
-    tokenRef.current = { shareId, token };
-    setDownloadSessionToken(token);
-    if (!token) return;
-    try {
-      window.localStorage.setItem(`${DOWNLOAD_SESSION_PREFIX}${shareId}`, token);
-    } catch {
-      setStorageWarning(true);
-    }
-  }, [shareId]);
+  const rememberDownloadToken = useCallback(
+    (token: string | null) => {
+      tokenRef.current = { shareId, token };
+      setDownloadSessionToken(token);
+      if (!token) return;
+      try {
+        window.localStorage.setItem(
+          `${DOWNLOAD_SESSION_PREFIX}${shareId}`,
+          token
+        );
+      } catch {
+        setStorageWarning(true);
+      }
+    },
+    [shareId]
+  );
 
   useEffect(() => {
     let cancelled = false;
@@ -81,9 +90,11 @@ const CloudDownloadView: React.FC<CloudDownloadViewProps> = ({ shareId }) => {
       setError(null);
       setErrorCode(null);
       try {
-        let storedToken = tokenRef.current.shareId === shareId ? tokenRef.current.token : null;
+        let storedToken =
+          tokenRef.current.shareId === shareId ? tokenRef.current.token : null;
         try {
-          if (!storedToken) storedToken = window.localStorage.getItem(storageKey);
+          if (!storedToken)
+            storedToken = window.localStorage.getItem(storageKey);
         } catch {
           setStorageWarning(true);
         }
@@ -130,9 +141,11 @@ const CloudDownloadView: React.FC<CloudDownloadViewProps> = ({ shareId }) => {
     } catch (unlockError) {
       const info = classifyCloudShareError(unlockError);
       setErrorCode(info.code);
-      setError(info.code === 'password'
-        ? 'The password was not accepted. Check it with the sender and try again.'
-        : info.message);
+      setError(
+        info.code === 'password'
+          ? 'The password was not accepted. Check it with the sender and try again.'
+          : info.message
+      );
       setStatus(info.code === 'password' ? 'PASSWORD_REQUIRED' : 'ERROR');
     }
   };
@@ -277,8 +290,21 @@ const CloudDownloadView: React.FC<CloudDownloadViewProps> = ({ shareId }) => {
 
   return (
     <div className="relative z-10 flex min-h-full w-full flex-col items-center justify-start px-1 py-2 sm:px-3 sm:py-4 md:justify-center md:px-0">
-      <p role="status" aria-live="polite" aria-atomic="true" className="sr-only">
-        {status === 'LOADING' ? 'Loading download details.' : status === 'PASSWORD_REQUIRED' ? 'Enter the share password.' : status === 'ERROR' ? 'Download link unavailable. Review recovery options.' : downloadAllStatus === 'DOWNLOADING' ? 'Preparing downloads. Keep this page open.' : 'Download details ready.'}
+      <p
+        role="status"
+        aria-live="polite"
+        aria-atomic="true"
+        className="sr-only"
+      >
+        {status === 'LOADING'
+          ? 'Loading download details.'
+          : status === 'PASSWORD_REQUIRED'
+            ? 'Enter the share password.'
+            : status === 'ERROR'
+              ? 'Download link unavailable. Review recovery options.'
+              : downloadAllStatus === 'DOWNLOADING'
+                ? 'Preparing downloads. Keep this page open.'
+                : 'Download details ready.'}
       </p>
       <AnimatePresence mode="wait">
         {status === 'LOADING' && (
@@ -306,14 +332,24 @@ const CloudDownloadView: React.FC<CloudDownloadViewProps> = ({ shareId }) => {
             className="w-full max-w-md bg-red-950/30 border border-red-500/30 rounded-[2rem] p-8 text-center"
           >
             <AlertTriangle className="w-12 h-12 text-red-300 mx-auto mb-5" />
-            <h2 ref={focusStageHeading} tabIndex={-1} className="text-2xl font-bold text-red-300 mb-3">
+            <h2
+              ref={focusStageHeading}
+              tabIndex={-1}
+              className="text-2xl font-bold text-red-300 mb-3"
+            >
               Drop Unavailable
             </h2>
             <p className="text-sm text-gray-300">{error}</p>
             {errorCode === 'not-found' ? (
-              <p className="mt-4 text-sm text-gray-300">Ask the sender for a new download link.</p>
+              <p className="mt-4 text-sm text-gray-300">
+                Ask the sender for a new download link.
+              </p>
             ) : (
-              <button type="button" onClick={() => setRefreshVersion(value => value + 1)} className="mt-4 min-h-11 rounded-xl border border-white/20 px-4 py-3 text-white">
+              <button
+                type="button"
+                onClick={() => setRefreshVersion(value => value + 1)}
+                className="mt-4 min-h-11 rounded-xl border border-white/20 px-4 py-3 text-white"
+              >
                 Retry loading
               </button>
             )}
@@ -332,13 +368,22 @@ const CloudDownloadView: React.FC<CloudDownloadViewProps> = ({ shareId }) => {
             <div className="w-12 h-12 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center mb-5">
               <Lock className="w-6 h-6 text-emerald-300" />
             </div>
-            <h2 ref={focusStageHeading} tabIndex={-1} className="text-2xl font-bold text-white mb-3">
+            <h2
+              ref={focusStageHeading}
+              tabIndex={-1}
+              className="text-2xl font-bold text-white mb-3"
+            >
               Password Required
             </h2>
             <p className="text-sm text-gray-400 mb-5">
               Enter the password from the sender to open this Cloud Drop.
             </p>
-            <label htmlFor="cloud-password" className="mb-2 block text-sm font-bold text-gray-200">Share password</label>
+            <label
+              htmlFor="cloud-password"
+              className="mb-2 block text-sm font-bold text-gray-200"
+            >
+              Share password
+            </label>
             <input
               id="cloud-password"
               name="password"
@@ -351,7 +396,13 @@ const CloudDownloadView: React.FC<CloudDownloadViewProps> = ({ shareId }) => {
               autoComplete="current-password"
             />
             {error && (
-              <p id="cloud-password-error" role="alert" className="mb-3 text-sm text-red-300">{error}</p>
+              <p
+                id="cloud-password-error"
+                role="alert"
+                className="mb-3 text-sm text-red-300"
+              >
+                {error}
+              </p>
             )}
             <button
               type="submit"
@@ -383,7 +434,12 @@ const CloudDownloadView: React.FC<CloudDownloadViewProps> = ({ shareId }) => {
                       {formatDropWindow(share.secondsUntilExpiry)}
                     </span>
                   </div>
-                  <h2 ref={focusStageHeading} tabIndex={-1} title={share.rootName} className="text-2xl md:text-4xl font-bold brand-font text-white break-words">
+                  <h2
+                    ref={focusStageHeading}
+                    tabIndex={-1}
+                    title={share.rootName}
+                    className="text-2xl md:text-4xl font-bold brand-font text-white break-words"
+                  >
                     {share.rootName}
                   </h2>
                   <p className="text-sm text-gray-400 font-mono mt-2">
@@ -398,22 +454,48 @@ const CloudDownloadView: React.FC<CloudDownloadViewProps> = ({ shareId }) => {
               </div>
             </div>
             {storageWarning && (
-              <p className="mb-4 text-sm text-amber-200">This browser cannot remember access. Downloads still work, but you may need the password again next time.</p>
+              <p className="mb-4 text-sm text-amber-200">
+                This browser cannot remember access. Downloads still work, but
+                you may need the password again next time.
+              </p>
             )}
 
             {!share.completed && (
               <div className="bg-yellow-900/30 border border-yellow-500/30 rounded-2xl p-4 text-yellow-100 text-sm mb-5">
-                <p>Sender upload is still finishing. Check again when the sender is ready.</p>
-                <button type="button" onClick={() => setRefreshVersion(value => value + 1)} className="mt-3 min-h-11 rounded-lg border border-yellow-300/40 px-4 py-2">
+                <p>
+                  Sender upload is still finishing. Check again when the sender
+                  is ready.
+                </p>
+                <button
+                  type="button"
+                  onClick={() => setRefreshVersion(value => value + 1)}
+                  className="mt-3 min-h-11 rounded-lg border border-yellow-300/40 px-4 py-2"
+                >
                   Refresh status
                 </button>
               </div>
             )}
 
             {downloadAllStatus === 'DOWNLOADING' && (
-              <div role="progressbar" aria-label="Preparing downloads" aria-valuemin={0} aria-valuemax={100}
-                aria-valuenow={isLargeDrop ? Math.round(((downloadAllFilesDone || 0) / share.files.length) * 100) : totalDropBytes > 0 ? Math.min(100, Math.round((downloadAllBytes / totalDropBytes) * 100)) : undefined}
-                className="sr-only" />
+              <div
+                role="progressbar"
+                aria-label="Preparing downloads"
+                aria-valuemin={0}
+                aria-valuemax={100}
+                aria-valuenow={
+                  isLargeDrop
+                    ? Math.round(
+                        ((downloadAllFilesDone || 0) / share.files.length) * 100
+                      )
+                    : totalDropBytes > 0
+                      ? Math.min(
+                          100,
+                          Math.round((downloadAllBytes / totalDropBytes) * 100)
+                        )
+                      : undefined
+                }
+                className="sr-only"
+              />
             )}
             <div className="flex items-center gap-3 mb-4">
               <button
@@ -426,7 +508,9 @@ const CloudDownloadView: React.FC<CloudDownloadViewProps> = ({ shareId }) => {
                   ? downloadAllFilesDone !== null
                     ? 'Downloading files…'
                     : 'Preparing ZIP…'
-                  : downloadAllStatus === 'ERROR' ? 'Retry download all' : 'Download all'}
+                  : downloadAllStatus === 'ERROR'
+                    ? 'Retry download all'
+                    : 'Download all'}
               </button>
               {downloadAllStatus === 'DOWNLOADING' &&
                 downloadAllFilesDone !== null && (
@@ -447,16 +531,22 @@ const CloudDownloadView: React.FC<CloudDownloadViewProps> = ({ shareId }) => {
               )}
             </div>
             {downloadAllStatus === 'ERROR' && (
-              <div role="alert" className="mb-4 rounded-xl border border-red-400/30 bg-red-950/30 p-4 text-sm text-red-200">
-                <p>{downloadAllError || 'Download failed. Please try again.'}</p>
+              <div
+                role="alert"
+                className="mb-4 rounded-xl border border-red-400/30 bg-red-950/30 p-4 text-sm text-red-200"
+              >
+                <p>
+                  {downloadAllError || 'Download failed. Please try again.'}
+                </p>
                 {failedFiles.length > 0 && (
                   <ul className="mt-2 max-h-32 list-inside list-disc overflow-y-auto break-words">
-                    {failedFiles.map((name, index) => <li key={`${index}:${name}`}>{name}</li>)}
+                    {failedFiles.map((name, index) => (
+                      <li key={`${index}:${name}`}>{name}</li>
+                    ))}
                   </ul>
                 )}
               </div>
             )}
-
 
             <div className="space-y-3 max-h-[45vh] overflow-y-auto pr-1">
               {share.files.map(file => (
@@ -472,24 +562,38 @@ const CloudDownloadView: React.FC<CloudDownloadViewProps> = ({ shareId }) => {
                     )}
                   </div>
                   <div className="flex-1 min-w-0">
-                    <p title={file.name} className="break-words text-sm font-bold text-white">
+                    <p
+                      title={file.name}
+                      className="break-words text-sm font-bold text-white"
+                    >
                       {file.name}
                     </p>
-                    <p title={file.path} className="break-words text-xs text-gray-400 font-mono">
+                    <p
+                      title={file.path}
+                      className="break-words text-xs text-gray-400 font-mono"
+                    >
                       {file.path} • {formatBytes(file.size)}
                     </p>
                   </div>
                   {share.completed ? (
                     <a
-                      href={getCloudDownloadUrl(share.shareId, file.id, downloadSessionToken || share.downloadSessionToken)}
+                      href={getCloudDownloadUrl(
+                        share.shareId,
+                        file.id,
+                        downloadSessionToken || share.downloadSessionToken
+                      )}
                       className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-emerald-500/30 bg-emerald-500/10 text-emerald-300 transition-colors hover:bg-emerald-500/20"
                       aria-label={`Download ${file.name}`}
                     >
                       <Download className="h-5 w-5" />
                     </a>
                   ) : (
-                    <button type="button" disabled aria-label={`Download ${file.name} — waiting for sender`}
-                      className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-gray-700/50 bg-gray-800/40 text-gray-400">
+                    <button
+                      type="button"
+                      disabled
+                      aria-label={`Download ${file.name} — waiting for sender`}
+                      className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-gray-700/50 bg-gray-800/40 text-gray-400"
+                    >
                       <Download className="h-5 w-5" />
                     </button>
                   )}

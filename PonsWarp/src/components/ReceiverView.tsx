@@ -107,16 +107,24 @@ const ReceiverView: React.FC<ReceiverViewProps> = ({ onOpenCloudShare }) => {
   const lastProgressUpdateRef = useRef<number>(0);
   const UI_UPDATE_INTERVAL = 100; // 100ms마다 한 번만 UI 업데이트
 
-  const resetReceiverProgress = useCallback((totalBytes = 0) => {
-    updateProgress({ progress: 0, speed: 0, bytesTransferred: 0, totalBytes });
-    setProgressData({ ...initialReceiverProgress, totalBytes });
-    lastProgressUpdateRef.current = 0;
-    setActualSize(0);
-    setSenderGone(false);
-    setQueueMessage('');
-    setIsWaitingForSender(false);
-    isWaitingForSenderRef.current = false;
-  }, [updateProgress]);
+  const resetReceiverProgress = useCallback(
+    (totalBytes = 0) => {
+      updateProgress({
+        progress: 0,
+        speed: 0,
+        bytesTransferred: 0,
+        totalBytes,
+      });
+      setProgressData({ ...initialReceiverProgress, totalBytes });
+      lastProgressUpdateRef.current = 0;
+      setActualSize(0);
+      setSenderGone(false);
+      setQueueMessage('');
+      setIsWaitingForSender(false);
+      isWaitingForSenderRef.current = false;
+    },
+    [updateProgress]
+  );
 
   // 🚀 [핵심] 이벤트 핸들러들을 useCallback으로 메모이제이션하여 안정성 확보
   const handleMetadata = useCallback(
@@ -673,7 +681,9 @@ const ReceiverView: React.FC<ReceiverViewProps> = ({ onOpenCloudShare }) => {
   }, [manifest, setStatus, resetReceiverProgress]);
 
   // Progress Calculation
-  const safeProgress = Number.isFinite(progress.progress) ? Math.min(100, Math.max(0, progress.progress)) : 0;
+  const safeProgress = Number.isFinite(progress.progress)
+    ? Math.min(100, Math.max(0, progress.progress))
+    : 0;
   const strokeDashoffset = 283 - (283 * safeProgress) / 100; // 2 * PI * 45 ≈ 283
   const estimatedSecondsRemaining = estimateRemainingSeconds(
     progressData.bytesTransferred,
@@ -708,7 +718,10 @@ const ReceiverView: React.FC<ReceiverViewProps> = ({ onOpenCloudShare }) => {
           >
             <form
               className="relative z-10 p-4 text-center sm:p-6 md:p-8"
-              onSubmit={event => { event.preventDefault(); handleSubmitReceiveInput(); }}
+              onSubmit={event => {
+                event.preventDefault();
+                handleSubmitReceiveInput();
+              }}
             >
               <div className="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-3xl border border-white/10 bg-gradient-to-br from-cyan-500/20 to-purple-500/20 shadow-[0_0_30px_rgba(168,85,247,0.2)] sm:mb-6 sm:h-16 sm:w-16 md:h-20 md:w-20">
                 <Scan className="w-8 h-8 md:w-10 md:h-10 text-white drop-shadow-lg" />
@@ -719,7 +732,10 @@ const ReceiverView: React.FC<ReceiverViewProps> = ({ onOpenCloudShare }) => {
               </h2>
 
               <div className="relative group mb-6">
-                <label htmlFor="receive-code" className="mb-2 block text-left text-sm font-bold text-gray-200">
+                <label
+                  htmlFor="receive-code"
+                  className="mb-2 block text-left text-sm font-bold text-gray-200"
+                >
                   Room code, drop code, or shared link
                 </label>
                 <input
@@ -740,11 +756,21 @@ const ReceiverView: React.FC<ReceiverViewProps> = ({ onOpenCloudShare }) => {
                 <div className="absolute top-0 left-0 w-4 h-4 border-t-2 border-l-2 border-cyan-500/50 rounded-tl-lg -translate-x-2 -translate-y-2 transition-all group-focus-within:translate-x-0 group-focus-within:translate-y-0 opacity-0 group-focus-within:opacity-100" />
                 <div className="absolute bottom-0 right-0 w-4 h-4 border-b-2 border-r-2 border-purple-500/50 rounded-br-lg translate-x-2 translate-y-2 transition-all group-focus-within:translate-x-0 group-focus-within:translate-y-0 opacity-0 group-focus-within:opacity-100" />
               </div>
-              <p id="receive-code-help" className="mb-3 text-left text-sm leading-6 text-gray-300">
-                Enter the sender's 6-character room code, a drop code, or paste their receive/download link.
+              <p
+                id="receive-code-help"
+                className="mb-3 text-left text-sm leading-6 text-gray-300"
+              >
+                Enter the sender&apos;s 6-character room code, a drop code, or
+                paste their receive/download link.
               </p>
-              <p id="receive-code-error" role="status" className="mb-3 text-left text-sm text-red-200">
-                {inputTouched && !canSubmitReceiveInput ? 'Check the code or paste a complete shared link.' : ''}
+              <p
+                id="receive-code-error"
+                role="status"
+                className="mb-3 text-left text-sm text-red-200"
+              >
+                {inputTouched && !canSubmitReceiveInput
+                  ? 'Check the code or paste a complete shared link.'
+                  : ''}
               </p>
 
               <button
@@ -765,7 +791,12 @@ const ReceiverView: React.FC<ReceiverViewProps> = ({ onOpenCloudShare }) => {
             className={`${glassPanelClass} p-6 text-center`}
             aria-labelledby="room-full-heading"
           >
-            <h2 ref={focusStageHeading} tabIndex={-1} id="room-full-heading" className="text-2xl font-bold text-white">
+            <h2
+              ref={focusStageHeading}
+              tabIndex={-1}
+              id="room-full-heading"
+              className="text-2xl font-bold text-white"
+            >
               Room is occupied
             </h2>
             <p className="my-4 text-sm leading-6 text-gray-300">
@@ -856,7 +887,11 @@ const ReceiverView: React.FC<ReceiverViewProps> = ({ onOpenCloudShare }) => {
                 <Archive className="h-8 w-8 text-cyan-400 drop-shadow-[0_0_15px_rgba(6,182,212,0.5)] sm:h-10 sm:w-10" />
               </div>
 
-              <h2 ref={focusStageHeading} tabIndex={-1} className="mb-2 brand-font text-xl font-bold tracking-wider text-white sm:text-2xl md:text-3xl">
+              <h2
+                ref={focusStageHeading}
+                tabIndex={-1}
+                className="mb-2 brand-font text-xl font-bold tracking-wider text-white sm:text-2xl md:text-3xl"
+              >
                 Incoming files
               </h2>
 
@@ -871,7 +906,10 @@ const ReceiverView: React.FC<ReceiverViewProps> = ({ onOpenCloudShare }) => {
                     )}
                   </div>
                   <div className="min-w-0">
-                    <p title={manifest?.rootName} className="break-words font-bold text-lg text-white">
+                    <p
+                      title={manifest?.rootName}
+                      className="break-words font-bold text-lg text-white"
+                    >
                       {manifest?.rootName}
                     </p>
                     <p className="text-sm text-gray-400">
@@ -925,7 +963,14 @@ const ReceiverView: React.FC<ReceiverViewProps> = ({ onOpenCloudShare }) => {
         {status === 'RECEIVING' && (
           <div className="relative w-full max-w-2xl px-1 text-center sm:px-0">
             {/* 중앙 HUD 스타일 프로그레스 */}
-            <div role="progressbar" aria-label="Receiving files" aria-valuemin={0} aria-valuemax={100} aria-valuenow={safeProgress} className="relative mx-auto mb-5 h-48 w-48 sm:mb-8 sm:h-64 sm:w-64">
+            <div
+              role="progressbar"
+              aria-label="Receiving files"
+              aria-valuemin={0}
+              aria-valuemax={100}
+              aria-valuenow={safeProgress}
+              className="relative mx-auto mb-5 h-48 w-48 sm:mb-8 sm:h-64 sm:w-64"
+            >
               {/* 배경 링 */}
               <svg
                 className="w-full h-full rotate-[-90deg]"
@@ -987,13 +1032,24 @@ const ReceiverView: React.FC<ReceiverViewProps> = ({ onOpenCloudShare }) => {
             </div>
 
             {errorMsg && (
-              <div role="alert" className="mb-5 rounded-xl border border-amber-400/30 bg-amber-950/30 p-4 text-left text-sm text-amber-100">
+              <div
+                role="alert"
+                className="mb-5 rounded-xl border border-amber-400/30 bg-amber-950/30 p-4 text-left text-sm text-amber-100"
+              >
                 <p>{errorMsg}</p>
                 <div className="mt-3 flex flex-wrap gap-3">
-                  <button type="button" onClick={reconnectReceiver} className="min-h-11 rounded-lg border border-amber-300/40 px-4 py-2">
+                  <button
+                    type="button"
+                    onClick={reconnectReceiver}
+                    className="min-h-11 rounded-lg border border-amber-300/40 px-4 py-2"
+                  >
                     Reconnect
                   </button>
-                  <button type="button" onClick={returnToCodeEntry} className="min-h-11 rounded-lg border border-white/20 px-4 py-2 text-white">
+                  <button
+                    type="button"
+                    onClick={returnToCodeEntry}
+                    className="min-h-11 rounded-lg border border-white/20 px-4 py-2 text-white"
+                  >
                     Edit code
                   </button>
                 </div>
@@ -1060,11 +1116,17 @@ const ReceiverView: React.FC<ReceiverViewProps> = ({ onOpenCloudShare }) => {
               <div className="relative w-24 h-24 mx-auto mb-6 bg-green-500/10 rounded-full flex items-center justify-center border border-green-500/20">
                 <CheckCircle className="w-12 h-12 text-green-400 drop-shadow-[0_0_15px_rgba(74,222,128,0.5)]" />
               </div>
-              <h2 ref={focusStageHeading} tabIndex={-1} className="mb-2 brand-font text-2xl font-bold tracking-wider text-white sm:text-3xl">
+              <h2
+                ref={focusStageHeading}
+                tabIndex={-1}
+                className="mb-2 brand-font text-2xl font-bold tracking-wider text-white sm:text-3xl"
+              >
                 Files received
               </h2>
               <p className="text-gray-400 mb-8">
-                {senderGone ? 'The sender has disconnected. Open a new code or link to receive more files.' : 'Your files are ready. Open another code or link to receive more.'}
+                {senderGone
+                  ? 'The sender has disconnected. Open a new code or link to receive more files.'
+                  : 'Your files are ready. Open another code or link to receive more.'}
               </p>
               {actualSize > 0 && (
                 <p className="text-gray-500 text-sm mb-6 font-mono">
@@ -1078,8 +1140,7 @@ const ReceiverView: React.FC<ReceiverViewProps> = ({ onOpenCloudShare }) => {
                 }}
                 className="bg-white/10 border border-white/20 text-white px-8 py-3 rounded-full hover:bg-white/20 transition-all flex items-center gap-2 mx-auto"
               >
-                <RefreshCw size={18} />{' '}
-                Receive more files
+                <RefreshCw size={18} /> Receive more files
               </button>
             </div>
           </motion.div>
@@ -1095,7 +1156,11 @@ const ReceiverView: React.FC<ReceiverViewProps> = ({ onOpenCloudShare }) => {
           >
             <div className="text-center relative z-10">
               <AlertCircle className="w-16 h-16 text-red-500 mx-auto mb-4 drop-shadow-[0_0_15px_rgba(239,68,68,0.5)]" />
-              <h2 ref={focusStageHeading} tabIndex={-1} className="text-2xl font-bold mb-2 text-white tracking-wider">
+              <h2
+                ref={focusStageHeading}
+                tabIndex={-1}
+                className="text-2xl font-bold mb-2 text-white tracking-wider"
+              >
                 CONNECTION FAILED
               </h2>
               <p className="text-gray-300 mb-6">{errorMsg}</p>
@@ -1106,7 +1171,11 @@ const ReceiverView: React.FC<ReceiverViewProps> = ({ onOpenCloudShare }) => {
               >
                 <RefreshCw size={18} /> Retry Transfer
               </button>
-              <button type="button" onClick={returnToCodeEntry} className="mx-auto mt-3 min-h-11 rounded-xl border border-white/20 px-4 py-3 text-white">
+              <button
+                type="button"
+                onClick={returnToCodeEntry}
+                className="mx-auto mt-3 min-h-11 rounded-xl border border-white/20 px-4 py-3 text-white"
+              >
                 Edit code
               </button>
             </div>

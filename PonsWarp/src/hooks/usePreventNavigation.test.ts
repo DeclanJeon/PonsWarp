@@ -47,14 +47,29 @@ describe('leaveTransferSessionIfConfirmed', () => {
   });
 
   it('clears the completed session state only after leave is confirmed', () => {
-    useTransferStore.setState({ roomId: 'ABC123', progress: { progress: 75, speed: 123, bytesTransferred: 75, totalBytes: 100 } });
+    useTransferStore.setState({
+      roomId: 'ABC123',
+      progress: {
+        progress: 75,
+        speed: 123,
+        bytesTransferred: 75,
+        totalBytes: 100,
+      },
+    });
     vi.spyOn(window, 'confirm').mockReturnValue(true);
-    leaveTransferSessionIfConfirmed(() => useTransferStore.getState().setMode(AppMode.SELECTION));
+    leaveTransferSessionIfConfirmed(() =>
+      useTransferStore.getState().setMode(AppMode.SELECTION)
+    );
     const state = useTransferStore.getState();
     expect(state.mode).toBe(AppMode.SELECTION);
     expect(state.status).toBe('IDLE');
     expect(state.roomId).toBeNull();
-    expect(state.progress).toEqual({ progress: 0, speed: 0, bytesTransferred: 0, totalBytes: 0 });
+    expect(state.progress).toEqual({
+      progress: 0,
+      speed: 0,
+      bytesTransferred: 0,
+      totalBytes: 0,
+    });
   });
 
   it('allows leave without confirm when session is idle', () => {

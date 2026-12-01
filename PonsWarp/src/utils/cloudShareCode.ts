@@ -3,7 +3,8 @@ const CLOUD_CODE_PATTERN = /^[A-Z0-9-]{8,80}$/;
 
 export const normalizeCloudShareCodeInput = (input: string): string | null => {
   const trimmed = input.trim();
-  if (CLOUD_CODE_PATTERN.test(trimmed.toUpperCase())) return trimmed.toUpperCase();
+  if (CLOUD_CODE_PATTERN.test(trimmed.toUpperCase()))
+    return trimmed.toUpperCase();
   if (/^(?:[a-z0-9-]{4} )+[a-z0-9-]{1,4}$/i.test(trimmed)) {
     const normalized = trimmed.replace(/ /g, '').toUpperCase();
     return CLOUD_CODE_PATTERN.test(normalized) ? normalized : null;

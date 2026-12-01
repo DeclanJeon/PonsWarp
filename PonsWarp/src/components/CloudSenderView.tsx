@@ -180,7 +180,6 @@ const CloudSenderView: React.FC = () => {
   );
   const freePlan = cloudPlans.free;
 
-
   useEffect(() => {
     if (status !== 'UPLOADING') return;
     const speed = uploadSpeedMeterRef.current.update(uploadedBytes, Date.now());
@@ -435,7 +434,6 @@ const CloudSenderView: React.FC = () => {
     }
   };
 
-
   const expiryLabel = expiresAt
     ? new Date(expiresAt * 1000).toLocaleString()
     : '24 hours after upload';
@@ -575,7 +573,14 @@ const CloudSenderView: React.FC = () => {
               </p>
             </div>
 
-            <div role="progressbar" aria-label="Uploading files" aria-valuemin={0} aria-valuemax={100} aria-valuenow={progress} className="relative h-6 bg-gray-900/50 rounded-full overflow-hidden border border-gray-700 shadow-inner">
+            <div
+              role="progressbar"
+              aria-label="Uploading files"
+              aria-valuemin={0}
+              aria-valuemax={100}
+              aria-valuenow={progress}
+              className="relative h-6 bg-gray-900/50 rounded-full overflow-hidden border border-gray-700 shadow-inner"
+            >
               <motion.div
                 className="absolute top-0 left-0 h-full bg-gradient-to-r from-emerald-500 via-cyan-500 to-blue-600"
                 initial={{ width: 0 }}
@@ -620,7 +625,10 @@ const CloudSenderView: React.FC = () => {
             </div>
 
             {currentFile && (
-              <p title={currentFile} className="break-words px-4 text-center text-xs text-gray-400 font-mono">
+              <p
+                title={currentFile}
+                className="break-words px-4 text-center text-xs text-gray-400 font-mono"
+              >
                 {currentFile}
               </p>
             )}
@@ -645,12 +653,16 @@ const CloudSenderView: React.FC = () => {
               <p className="text-xs text-gray-400">Ready to share</p>
             </div>
 
-            <h2 ref={focusStageHeading} tabIndex={-1} className="brand-font text-xl font-bold text-white sm:text-2xl">
+            <h2
+              ref={focusStageHeading}
+              tabIndex={-1}
+              className="brand-font text-xl font-bold text-white sm:text-2xl"
+            >
               Share your download link
             </h2>
             <p className="mt-2 text-sm leading-6 text-gray-400">
-              Copy the link or let the receiver scan the QR code.
-              You can close this page after sharing.
+              Copy the link or let the receiver scan the QR code. You can close
+              this page after sharing.
             </p>
 
             <div className="mt-5 grid min-w-0 gap-5 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-start">
@@ -683,7 +695,10 @@ const CloudSenderView: React.FC = () => {
                 )}
               </div>
               <div className="min-w-0 flex-1">
-                <p title={manifest?.rootName} className="break-words text-sm font-bold text-white">
+                <p
+                  title={manifest?.rootName}
+                  className="break-words text-sm font-bold text-white"
+                >
                   {manifest?.rootName}
                 </p>
                 <p className="mt-0.5 font-mono text-xs text-gray-400">
@@ -713,7 +728,11 @@ const CloudSenderView: React.FC = () => {
                 </span>
               </div>
               <div>
-                <h2 ref={focusStageHeading} tabIndex={-1} className="text-2xl md:text-3xl font-bold brand-font text-white mb-3">
+                <h2
+                  ref={focusStageHeading}
+                  tabIndex={-1}
+                  className="text-2xl md:text-3xl font-bold brand-font text-white mb-3"
+                >
                   FREE LIMIT REACHED
                 </h2>
                 <p className="text-sm text-gray-300 leading-relaxed">{error}</p>
@@ -734,7 +753,10 @@ const CloudSenderView: React.FC = () => {
                 <p className="text-[10px] text-gray-500 uppercase tracking-widest mb-1">
                   Selected
                 </p>
-                <p title={manifest?.rootName} className="break-words text-sm text-white font-bold">
+                <p
+                  title={manifest?.rootName}
+                  className="break-words text-sm text-white font-bold"
+                >
                   {manifest?.rootName}
                 </p>
                 <p className="text-xs text-gray-400 font-mono mt-1">
@@ -759,7 +781,11 @@ const CloudSenderView: React.FC = () => {
             exit={{ opacity: 0 }}
             className="w-full max-w-md bg-red-950/30 border border-red-500/30 rounded-[2rem] p-8 text-center"
           >
-            <h2 ref={focusStageHeading} tabIndex={-1} className="text-2xl font-bold text-red-300 mb-3">
+            <h2
+              ref={focusStageHeading}
+              tabIndex={-1}
+              className="text-2xl font-bold text-red-300 mb-3"
+            >
               Upload Failed
             </h2>
             <p className="text-sm text-gray-300 mb-6">{error}</p>
